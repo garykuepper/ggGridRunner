@@ -53,7 +53,7 @@ Any change to these structs must maintain alignment compatibility across both ar
 
 ## Build and Verification Commands
 
-Commands can be executed from the project root or the respective firmware directory.
+Run these commands from the project root.
 
 ```powershell
 # Build Rover firmware
