@@ -2,7 +2,7 @@
 
 Single source of truth for every electrical connection on both MCUs. Update this doc **in the same commit** as any firmware change that adds, moves, or repurposes a pin.
 
-**Companion doc:** [docs/hardware.md](docs/hardware.md) — what the hardware *is* (BOM, ratings, I2C address plan). This doc is what each pin is *wired to*. Where the two disagree, see the **Firmware ↔ spec discrepancies** table in `hardware.md`.
+**Companion doc:** [docs/hardware.md](hardware.md) — what the hardware *is* (BOM, ratings, I2C address plan). This doc is what each pin is *wired to*. Where the two disagree, see the **Firmware ↔ spec discrepancies** table in `hardware.md`.
 
 **Conventions**
 - MCU-native names use the part datasheet (e.g. `PA0`, `PD2`).
@@ -25,7 +25,7 @@ Clock: 72 MHz internal. Logic level: 3.3 V (NOT 5 V tolerant on analog/ADC pins)
 | `GND` | ground | star-ground at power board |
 
 ### Motor PWM (Drivetrain)
-Defined in [rover-firmware/src/main.cpp:16-19](rover-firmware/src/main.cpp#L16-L19).
+Defined in [rover-firmware/src/main.cpp:16-19](../rover-firmware/src/main.cpp#L16-L19).
 
 | MCU pin | Board pin | Net | Dir | Driver / Notes |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ Defined in [rover-firmware/src/main.cpp:16-19](rover-firmware/src/main.cpp#L16-L
 | `PA2` | A2 | `MOTOR_RL_PWM` | OUT | Rear-Left motor PWM. TIM2_CH3. |
 | `PA3` | A3 | `MOTOR_RR_PWM` | OUT | Rear-Right motor PWM. TIM2_CH4. |
 
-> **Conflict warning:** PA0–PA3 are also the only TIM2 encoder-mode inputs. Phase 1 odometry (`Odometry::begin()`) will need to move motor PWM to TIM3 (PA6/PA7/PB0/PB1) or use TIM4 for encoders. See [docs/roadmap.md](docs/roadmap.md) Phase 1.
+> **Conflict warning:** PA0–PA3 are also the only TIM2 encoder-mode inputs. Phase 1 odometry (`Odometry::begin()`) will need to move motor PWM to TIM3 (PA6/PA7/PB0/PB1) or use TIM4 for encoders. See [docs/roadmap.md](roadmap.md) Phase 1.
 
 ### I2C bus 1 (sensors)
 Default `Wire` instance.
@@ -55,7 +55,7 @@ External 4.7 kΩ pull-ups to 3.3 V required (Blue Pill has none).
 Baud 57600, 8-N-1. `Serial1` in firmware. See [[project-controller-xbee-wiring]] for the matching controller side.
 
 ### Wheel encoders — TBD
-`Odometry` is a skeleton ([rover-firmware/src/Odometry.cpp:5](rover-firmware/src/Odometry.cpp#L5)). Candidate pins once TIM2 is freed:
+`Odometry` is a skeleton ([rover-firmware/src/Odometry.cpp:5](../rover-firmware/src/Odometry.cpp#L5)). Candidate pins once TIM2 is freed:
 
 | MCU pin | Candidate function | Net |
 |---|---|---|
@@ -70,7 +70,7 @@ PA4, PA5, PA8, PB0, PB1, PB10–PB15, PC13 (onboard LED). Reserve PC13 for statu
 
 ## Controller — SparkFun Pro Micro (ATmega32U4, 16 MHz, 5 V)
 
-> Despite the `sparkfun_promicro16` board name, the build runs at 16 MHz / 5 V. PlatformIO env: [controller-firmware/platformio.ini:1](controller-firmware/platformio.ini#L1).
+> Despite the `sparkfun_promicro16` board name, the build runs at 16 MHz / 5 V. PlatformIO env: [controller-firmware/platformio.ini:1](../controller-firmware/platformio.ini#L1).
 
 ### Power
 | Pin | Net | Notes |
@@ -92,10 +92,10 @@ Baud 57600. `Serial1` in firmware. **Do not** move to D8/D9 (SoftwareSerial) —
 ### I2C bus (PS4 host + OLED)
 | MCU pin | Board label | Function | Devices |
 |---|---|---|---|
-| `PD1` | D2 / SDA | I2C SDA | Hobbytronics USB Host @ `0x29` ([controller-firmware/include/PS4Interface.h:16](controller-firmware/include/PS4Interface.h#L16)), SSD1306 OLED @ `0x3C` ([controller-firmware/include/DiagnosticView.h:21](controller-firmware/include/DiagnosticView.h#L21)) |
+| `PD1` | D2 / SDA | I2C SDA | Hobbytronics USB Host @ `0x29` ([controller-firmware/include/PS4Interface.h:16](../controller-firmware/include/PS4Interface.h#L16)), SSD1306 OLED @ `0x3C` ([controller-firmware/include/DiagnosticView.h:21](../controller-firmware/include/DiagnosticView.h#L21)) |
 | `PD0` | D3 / SCL | I2C SCL | (same) |
 
-`Wire.setWireTimeout(3000us, reset=true)` is required — see comment in [controller-firmware/src/PS4Interface.cpp:27-30](controller-firmware/src/PS4Interface.cpp#L27-L30) (prevents USB CDC auto-reset from hanging on a stuck SDA).
+`Wire.setWireTimeout(3000us, reset=true)` is required — see comment in [controller-firmware/src/PS4Interface.cpp:27-30](../controller-firmware/src/PS4Interface.cpp#L27-L30) (prevents USB CDC auto-reset from hanging on a stuck SDA).
 
 ### Spare / unused
 D4–D10, D14–D16, A0–A3. Reserve at least one for a future status LED.
@@ -128,5 +128,5 @@ Quick cross-reference for "what's on which bus, at what address."
 
 1. Update the firmware (`#define` in the relevant `main.cpp` or constructor).
 2. Update this file in the **same commit**.
-3. If the change affects the wire protocol or hardware topology, add a one-line note to [docs/roadmap.md](docs/roadmap.md) Phase 1.
+3. If the change affects the wire protocol or hardware topology, add a one-line note to [docs/roadmap.md](roadmap.md) Phase 1.
 4. If the change reflects a load-bearing reason (e.g. "must use hardware UART because…"), save a project memory and link it from here with `[[memory-slug]]`.

@@ -1,6 +1,6 @@
 # ggGridRunner — Hardware Specification Sheet
 
-Source of truth for **what hardware exists, what it's rated for, and how it's configured**. Pair with [docs/pinouts.md](docs/pinouts.md) (the source of truth for *where each piece is wired*).
+Source of truth for **what hardware exists, what it's rated for, and how it's configured**. Pair with [docs/pinouts.md](pinouts.md) (the source of truth for *where each piece is wired*).
 
 Two MCUs in this project — sections are split by host:
 
@@ -180,16 +180,16 @@ Blue Pill `PB6`/`PB7`. Pull-ups: 4.7 kΩ to 3.3 V.
 | MCU | ATmega32U4 |
 | Clock | 16 MHz |
 | Logic voltage | 5 V |
-| PlatformIO env | `sparkfun_promicro16` ([controller-firmware/platformio.ini:1](controller-firmware/platformio.ini#L1)) |
+| PlatformIO env | `sparkfun_promicro16` ([controller-firmware/platformio.ini:1](../controller-firmware/platformio.ini#L1)) |
 
 ### Gamepad input
 
 | | |
 |---|---|
 | Adapter | Hobbytronics PS4BT USB-Host (I2C slave) |
-| Interface | I2C @ `0x29` ([PS4Interface.h:16](controller-firmware/include/PS4Interface.h#L16)) |
+| Interface | I2C @ `0x29` ([PS4Interface.h:16](../controller-firmware/include/PS4Interface.h#L16)) |
 | Pairs with | Sony DualShock 4 over Bluetooth |
-| Stale-link timeout | 200 ms via accel-byte heartbeat (see comment in [PS4Interface.h:46-50](controller-firmware/include/PS4Interface.h#L46-L50)) |
+| Stale-link timeout | 200 ms via accel-byte heartbeat (see comment in [PS4Interface.h:46-50](../controller-firmware/include/PS4Interface.h#L46-L50)) |
 
 ### Display
 
@@ -197,7 +197,7 @@ Blue Pill `PB6`/`PB7`. Pull-ups: 4.7 kΩ to 3.3 V.
 |---|---|
 | Module | 0.91" SSD1306 OLED |
 | Resolution | 128 × 32 |
-| Interface | I2C @ `0x3C` ([DiagnosticView.h:21](controller-firmware/include/DiagnosticView.h#L21)) |
+| Interface | I2C @ `0x3C` ([DiagnosticView.h:21](../controller-firmware/include/DiagnosticView.h#L21)) |
 | Render rate | 5 Hz (diagnostic page) |
 
 ### Controller I2C bus map
@@ -209,7 +209,7 @@ Pro Micro `D2` (SDA) / `D3` (SCL). Pull-ups: 4.7 kΩ to 5 V.
 | Hobbytronics PS4BT adapter | 0x29 |
 | SSD1306 OLED | 0x3C |
 
-> `Wire.setWireTimeout(3000us, reset=true)` is mandatory — see [PS4Interface.cpp:27-30](controller-firmware/src/PS4Interface.cpp#L27-L30). Prevents a stuck SDA from hanging the USB CDC auto-reset path.
+> `Wire.setWireTimeout(3000us, reset=true)` is mandatory — see [PS4Interface.cpp:27-30](../controller-firmware/src/PS4Interface.cpp#L27-L30). Prevents a stuck SDA from hanging the USB CDC auto-reset path.
 
 ### Controller power
 
@@ -234,7 +234,7 @@ Pro Micro `D2` (SDA) / `D3` (SCL). Pull-ups: 4.7 kΩ to 5 V.
 |---|---|
 | Endpoints | Rover (USART1 on `PA9`/`PA10`) ↔ Controller (Serial1 on `D0`/`D1`) |
 | Baud | 57600, 8-N-1 |
-| Wire format | Binary `ControlPacket` (20Hz C→R) / `TelemetryPacket` (10Hz R→C), see [shared/Protocol.h](shared/Protocol.h) |
+| Wire format | Binary `ControlPacket` (20Hz C→R) / `TelemetryPacket` (10Hz R→C), see [shared/Protocol.h](../shared/Protocol.h) |
 | Pairing | Pre-paired XBee modules; no runtime negotiation |
 
 ---
@@ -247,10 +247,10 @@ Captured at the time this doc was written; remove rows as the firmware catches u
 
 | Area | Spec says | Firmware does | Action |
 | --- | --- | --- | --- |
-| Drive output | 4 channels, control scheme depends on ESC choice | 1× `analogWrite` per wheel ([rover-firmware/src/Drivetrain.cpp:20-23](rover-firmware/src/Drivetrain.cpp#L20-L23)) — no reverse | **blocked on ESC selection.** If DRV8871 → rewrite for IN1/IN2 pairs + TIM2 reshuffle. If micro-ESC → current 1-PWM scheme is fine, just add direction calibration. |
+| Drive output | 4 channels, control scheme depends on ESC choice | 1× `analogWrite` per wheel ([rover-firmware/src/Drivetrain.cpp:20-23](../rover-firmware/src/Drivetrain.cpp#L20-L23)) — no reverse | **blocked on ESC selection.** If DRV8871 → rewrite for IN1/IN2 pairs + TIM2 reshuffle. If micro-ESC → current 1-PWM scheme is fine, just add direction calibration. |
 | Servos | 4× steering, model TBD | no servo code at all | add `Steering` class; reserve 4 PWM pins |
 | Per-motor current | INA226 ×4 at `0x40`–`0x43` | not initialized; not in `TelemetryPacket` | add driver + extend `TelemetryPacket` (protocol break — bump version) |
-| Battery voltage | 14.4 V nominal / 16.8 V peak (4S4P confirmed) | hardcoded `12.6f` ([rover-firmware/src/main.cpp:66](rover-firmware/src/main.cpp#L66)) | wire ADC divider; update telemetry scale |
-| Encoder CPR | 937 counts / wheel-rev | `getDistance()` placeholder `* 0.5f` ([rover-firmware/src/Odometry.cpp:26](rover-firmware/src/Odometry.cpp#L26)) | use real CPR + wheel circumference (75 mm Ø → ~235.6 mm/rev) |
+| Battery voltage | 14.4 V nominal / 16.8 V peak (4S4P confirmed) | hardcoded `12.6f` ([rover-firmware/src/main.cpp:66](../rover-firmware/src/main.cpp#L66)) | wire ADC divider; update telemetry scale |
+| Encoder CPR | 937 counts / wheel-rev | `getDistance()` placeholder `* 0.5f` ([rover-firmware/src/Odometry.cpp:26](../rover-firmware/src/Odometry.cpp#L26)) | use real CPR + wheel circumference (75 mm Ø → ~235.6 mm/rev) |
 | Logic 5 V rail | "buck converter needed — not yet sourced" | n/a | flagged in [Outstanding rover items](#outstanding-rover-items) — blocks bring-up |
-| ToF / BME280 init | future scope (not baseline) | `Adafruit_VL53L0X` + `Adafruit_BME280` initialized & read every loop ([rover-firmware/src/main.cpp:25-26](rover-firmware/src/main.cpp#L25-L26)) | acceptable as forward-compat scaffolding; consider `#ifdef`-gating for v1 firmware footprint |
+| ToF / BME280 init | future scope (not baseline) | `Adafruit_VL53L0X` + `Adafruit_BME280` initialized & read every loop ([rover-firmware/src/main.cpp:25-26](../rover-firmware/src/main.cpp#L25-L26)) | acceptable as forward-compat scaffolding; consider `#ifdef`-gating for v1 firmware footprint |

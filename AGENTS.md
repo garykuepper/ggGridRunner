@@ -7,7 +7,7 @@ This file provides guidance and project context for AI agents working with code 
 The **ggGridRunner** project is a modular, object-oriented C++ monorepo consisting of two main firmware components that communicate over an XBee serial radio link using a custom binary-safe protocol:
 
 - **Rover (`rover-firmware/`)**: Targets an **STM32F103C8 ("Blue Pill", ARM Cortex-M3)**. Responsible for motor control (PWM), sensor data collection (MPU-9250 IMU, VL53L0X ToF, BME280 Environment), and broadcasting telemetry at 10Hz.
-- **Controller (`controller-firmware/`)**: Targets an **Arduino Pro Micro (ATmega32U4, 8MHz)**. Interfaces with a PS4 DualShock 4 gamepad (via Hobbytronics USB Host adapter over I2C) and displays real-time telemetry on an SSD1306 OLED dashboard. Sends control commands at 20Hz.
+- **Controller (`controller-firmware/`)**: Targets an **Arduino Pro Micro (ATmega32U4, 16MHz)**. Interfaces with a PS4 DualShock 4 gamepad (via Hobbytronics USB Host adapter over I2C) and displays real-time telemetry on an SSD1306 OLED dashboard. Sends control commands at 20Hz.
 - **Shared (`shared/`)**: Header-only protocol included by both firmwares via `-I ../shared` in each `platformio.ini`. Defines `ControlPacket` and `TelemetryPacket` structs.
 
 Part of the ggSkyGrid drone projects (ground → one drone → many drones).
@@ -79,6 +79,7 @@ pio run -d controller-firmware --target upload
 
 ## Development Conventions
 
+- **Reference library**: Papers, standards and textbooks live in gg-library, not in this repo. Find them with the `gg-library` skill or `research library`, cite by `library_id` and exact source, and disclose gaps. Keep no source files here, only annotations.
 - **Code Style**: Google C++ Style (2-space indent, 100-column limit) enforced via `.clang-format`.
 - **Naming**:
   - `PascalCase` for Classes (e.g., `Drivetrain`, `HeadingSystem`).
