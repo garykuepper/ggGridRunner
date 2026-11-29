@@ -62,8 +62,9 @@ SERVO_BOX = ((ARM - 10, ARM + 30.7), (-10.0, 10.0),
 # ---- shock: upper arm to a central tower -------------------------------------
 SHOCK_AT = 40.0                 # mount on the upper arm, this far in from the knuckle
 SHOCK_EYE_UP = 10.0             # lower eye sits on a boss this far above the arm centreline
-SHOCK_LEN = 100.0               # eye to eye at ride height
-SHOCK_R = 5.0
+SHOCK_MAX = 100.0               # BDX RC 100 mm: eye to eye at full extension (M3 eyes)
+SHOCK_LEN = 96.4                # eye to eye at ride height, set so droop tops out at SHOCK_MAX
+SHOCK_R = 7.5                   # 15 mm spring / collar
 TOWER_X = 10.0                  # tower top mount, from centreline
 PIV_BOSS = 5.0
 

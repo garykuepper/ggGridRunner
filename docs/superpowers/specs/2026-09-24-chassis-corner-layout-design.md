@@ -79,7 +79,8 @@ past the wheel's inner face.
    - **Motor gap:** because the tie rod rises 15 mm, the same as the bump travel, its gap to the
      motor never shrinks.
 5. **Shock** from a 10 mm boss on the upper arm, 40 mm in from the knuckle, to a central tower
-   (top mount z ≈ 164), 100 mm eye to eye.
+   (top mount z ≈ 158). Shocks are BDX RC 100 mm (100 mm eye to eye fully extended, M3 eyes,
+   15 mm spring); ride length 96.4 mm so the shock tops out at full droop.
 6. **Battery lengthwise (144 mm side fore-aft)**, low, on the centerline, held by two side cradles.
 7. **Front and rear spines** carry the arm pivots, the servos and the shock tower; the center
    section holds the battery. Two lengthwise rails join them. Front and rear spines are the same
@@ -112,9 +113,12 @@ angle to ±46° and the whole travel, +15 / −10 mm. **Nothing touches; the sma
 | Wheel / tie rod | 3.7 mm |
 | Servo / tie rod | 4.7 mm |
 | Motor / lower arm | 5.5 mm (droop) |
+| Shock / upper arm | 5.5 mm (droop, full lock) |
+| Wheel / shock | 7.8 mm (droop, full lock) |
 | Everything else | 8 mm or more |
 
-- **Shock length:** 103.6 mm at droop, 94.2 mm at bump.
+- **Shock length:** 99.8 mm at droop (100 max), 96.4 ride, 90.9 at bump: about 9 mm of a
+  ~25–30 mm stroke (estimated from the listing photo, not measured).
 - **Scrub with travel:** the knuckle moves 1.2 mm outboard at full bump.
 
 **How these values were found:** a parameter search over the upper-block height, upper-arm bend,
@@ -158,7 +162,8 @@ These are in git history:
 ## Open questions
 
 - Section 2 sign-off: pin and bushing sizes, block and stem sections, and the ±47° stops.
-- Wheel travel split: +15 / −10 mm assumed. Confirm against the shocks.
+- Wheel travel split: +15 / −10 mm assumed. Droop is now shock-limited; measure the compressed
+  length to confirm stroke, and consider mounting the shock farther out to use more of it.
 - Rise: 15 mm. 20 mm would lift the chassis further, but then the upper arm hits the pocket rim
   at droop.
 - Printer Z height: confirm against the actual machine (158 mm stock).
