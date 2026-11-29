@@ -11,7 +11,7 @@ The **ggGridRunner** project is a modular, object-oriented C++ monorepo consisti
 - **Shared (`shared/`)**: Header-only protocol included by both firmwares via `-I ../shared` in each `platformio.ini`. Defines `ControlPacket` and `TelemetryPacket` structs.
 
 Part of the ggSkyGrid drone projects (ground → one drone → many drones).
-Cross-project priorities and gates live in `~/ggSkyGrid/PLAN.md`: link to
+Cross-project priorities and gates live in `~/sky-stack/ggSkyGrid/PLAN.md`: link to
 it, don't copy from it.
 
 ## Architecture & Technology Stack
