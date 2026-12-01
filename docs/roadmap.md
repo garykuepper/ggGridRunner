@@ -1,38 +1,38 @@
 # ggGridRunner Development Roadmap
 
-This document outlines the phased development strategy for the Semi-Autonomous Rover System.
-Each phase includes a table of tasks organized by firmware target, class, and detail.
+This document lays out the phased development plan for the Semi-Autonomous Rover System.
+Each phase has a table of tasks by firmware target, class, and detail.
 
 **Difficulty key:**
-- `Quick` — isolated change, under an hour
-- `Moderate` — a few hours, clear path
-- `Involved` — multi-file or requires hardware testing to validate
-- `Research` — needs investigation or datasheet work before coding
+- `Quick`: isolated change, under an hour
+- `Moderate`: a few hours, clear path
+- `Involved`: multi-file or requires hardware testing to validate
+- `Research`: needs investigation or datasheet work before coding
 
 **Status key:**
-- `[ ]` — not started
-- `[x]` — complete
-- `[~]` — blocked: hardware not yet available
+- `[ ]`: not started
+- `[x]`: complete
+- `[~]`: blocked: hardware not yet available
 
 ---
 
 ## Milestones
 
-The phases below are task lists. These milestones are the order they get
+The phases below are task lists. These milestones give the order the work gets
 done in, with effort estimates (at ~5 bench hrs/week, no calendar dates).
-Cross-project sequencing and the gate this opens for ggSkybit live in the
+Cross-project sequencing and the gate this opens for ggSkybit are in the
 [ggSkyGrid plan](https://github.com/garykuepper/ggSkyGrid/blob/main/PLAN.md) (private).
 A milestone is done when its clip exists.
 
 | Order | Milestone | Needs chassis | Effort | Weeks | Done when | Clip | Covers |
 |---|-----------|---------------|--------|-------|-----------|------|--------|
-| 1 | Motors spin | No | 12–20 h | 3–4 | Blue Pill flashed; motors spin forward and reverse with correct throttle scaling, wheels in the air | Scripted wheel pattern | Phase 1 `Drivetrain` |
-| 2 | Safe remote link | No | 20–30 h | 4–6 | PS4 → XBee → motors respond; framed, CRC-checked packets; dead-man's switch; OLED telemetry; real battery voltage | Kill the remote: wheels stop | Phase 1 `PS4Interface`, `Dashboard`; Phase 2 |
-| ‖ | Chassis build | n/a | 30–50 h + print time | 6–10 | Suspension designed properly, printed and assembled. Runs in parallel with the two above | Print time-lapse; articulation test | CAD ([hardware.md](hardware.md)) |
-| 3 | Drives on remote | Yes | 5–10 h | 1–2 | Electronics installed; driven around on the remote; link timing holds under load | Driving around the house | Phase 2 XBee timing |
-| 4 | Heading hold (stretch) | Yes | 15–25 h | 3–5 | Encoders plus IMU hold a straight line | Stays straight when pushed | Phase 1 `Odometry`; Phase 3 `HeadingSystem`; Phase 4 PID heading hold |
+| 1 | Motors spin | No | 12 to 20 h | 3 to 4 | Blue Pill flashed; motors spin forward and reverse with correct throttle scaling, wheels in the air | Scripted wheel pattern | Phase 1 `Drivetrain` |
+| 2 | Safe remote link | No | 20 to 30 h | 4 to 6 | PS4 → XBee → motors respond; framed, CRC-checked packets; dead-man's switch; OLED telemetry; real battery voltage | Kill the remote: wheels stop | Phase 1 `PS4Interface`, `Dashboard`; Phase 2 |
+| ‖ | Chassis build | n/a | 30 to 50 h + print time | 6 to 10 | Suspension designed properly, printed and assembled. Runs in parallel with the two above | Print time-lapse; articulation test | CAD ([hardware.md](hardware.md)) |
+| 3 | Drives on remote | Yes | 5 to 10 h | 1 to 2 | Electronics installed; driven around on the remote; link timing holds under load | Driving around the house | Phase 2 XBee timing |
+| 4 | Heading hold (stretch) | Yes | 15 to 25 h | 3 to 5 | Encoders plus IMU hold a straight line | Stays straight when pushed | Phase 1 `Odometry`; Phase 3 `HeadingSystem`; Phase 4 PID heading hold |
 
-To Drives on remote: ~67–110 h, about 4–5 months. Reaching it opens the ggSkybit gate.
+To Drives on remote: ~67 to 110 h, about 4 to 5 months. Reaching it opens the ggSkybit gate.
 
 ---
 
@@ -41,7 +41,7 @@ To Drives on remote: ~67–110 h, about 4–5 months. Reaching it opens the ggSk
 
 | Status | Difficulty | Target | Class | Task | Detail |
 |--------|------------|--------|-------|------|--------|
-| [ ] | `Quick` | Rover | `Drivetrain` | Fix throttle scaling bug | `drive()` receives protocol values (throttle: 0–1000, steering: −500–500) but clamps directly to 0–255 PWM, losing 75% of resolution. Map 0–1000 → 0–255 before writing PWM outputs. |
+| [ ] | `Quick` | Rover | `Drivetrain` | Fix throttle scaling bug | `drive()` receives protocol values (throttle: 0 to 1000, steering: −500 to 500) but clamps directly to 0 to 255 PWM, losing 75% of resolution. Map 0 to 1000 onto 0 to 255 before writing PWM outputs. |
 | [ ] | `Moderate` | Rover | `Drivetrain` | Add direction control | No reverse currently. Define how throttle maps to forward/reverse (e.g. center at 500, or signed values with a direction flag). |
 | [ ] | `Research` | Rover | `Odometry` | Initialize hardware timers | Implement `Odometry::begin()` to configure TIM2/TIM3 in encoder mode. Requires STM32 reference manual for timer register setup. Currently empty. |
 | [ ] | `Quick` | Rover | `Odometry` | Read encoder registers | `getLeftTicks()` / `getRightTicks()` return stale member variables. Read directly from STM32 hardware timer registers once timers are configured. |
@@ -76,7 +76,7 @@ To Drives on remote: ~67–110 h, about 4–5 months. Reaching it opens the ggSk
 | [ ] | `Involved` | Rover | `HeadingSystem` | Validate DMP stability | Confirm MPU-9250 DMP FIFO drains reliably at 10 Hz and that yaw drift is acceptable for heading-hold use. Requires on-device testing over time. |
 | [~] | `Moderate` | Rover | `main.cpp` | Collision avoidance | Use VL53L0X ToF distance to reduce throttle or stop when an obstacle is within a configurable range threshold. Requires VL53L0X module. |
 | [~] | `Quick` | Rover | `main.cpp` | Write BME280 pressure to telemetry | Sensor is initialized but pressure is never written to `TelemetryPacket`. Read and populate the field each loop. Requires BME280 module. |
-| [~] | `Moderate` | Controller | `Dashboard` | Environmental display | Add visual indicators for temperature, pressure, and ToF distance — consider bar graphs or threshold-based highlights. Requires BME280 and VL53L0X modules. |
+| [~] | `Moderate` | Controller | `Dashboard` | Environmental display | Add visual indicators for temperature, pressure, and ToF distance. Consider bar graphs or threshold-based highlights. Requires BME280 and VL53L0X modules. |
 
 ---
 
