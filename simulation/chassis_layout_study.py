@@ -1,4 +1,4 @@
-"""ggGridRunner whole-chassis layout from the printed prototype corner.
+"""GridRunner whole-chassis layout from the printed prototype corner.
 
 Mirrors the corner in prototype_corner_study.py to all four positions, then finds the usable
 wheelbase range:
@@ -186,6 +186,6 @@ D.schedule(fig, [0.60, 0.17, 0.355, 0.24], [
 ], warn={"Chosen wheelbase / spin angle"},
    legend=[(D.VERM, "steering sweep / tie rod", "-"), (D.STEEL, "chassis / arms", "-"),
            (D.INK, "parts", "-")])
-D.title_block(fig, "ggGridRunner", "chassis layout  —  study 01", date="2026-09-25",
+D.title_block(fig, "GridRunner", "chassis layout  —  study 01", date="2026-09-25",
               status="ESTIMATE")
 D.save(fig, os.path.join(HERE, "chassis_layout_study.png"))

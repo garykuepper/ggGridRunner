@@ -1,4 +1,4 @@
-"""Shared drawing style for the ggGridRunner layout sheets (fonts, ink colours, sheet frame)."""
+"""Shared drawing style for the GridRunner layout sheets (fonts, ink colours, sheet frame)."""
 import os
 
 from matplotlib import font_manager as fm
@@ -49,7 +49,7 @@ def title_block(tb, subtitle, date, status="DRAFT"):
     """Title block in the lower part of a 0..100 axes."""
     tb.add_patch(Rectangle((0, 0), 100, 26, fill=False, lw=THIN, ec=INK))
     tb.plot([64, 64], [0, 26], lw=HAIR, c=INK)
-    tb.text(3, 17.5, "ggGridRunner", fontproperties=SERIF, fontsize=21, color=INK, va="center")
+    tb.text(3, 17.5, "GridRunner", fontproperties=SERIF, fontsize=21, color=INK, va="center")
     tb.text(3, 6.5, subtitle, fontproperties=SERIF_I, fontsize=10, color=GREY, va="center")
     for k, (a, b) in enumerate((("SHEET", "1 / 1"), ("DATE", date), ("STATUS", status))):
         y = 20.5 - k * 7.5

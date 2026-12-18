@@ -1,4 +1,4 @@
-# ggGridRunner Development Roadmap
+# GridRunner Development Roadmap
 
 This document lays out the phased development plan for the Semi-Autonomous Rover System.
 Each phase has a table of tasks by firmware target, class, and detail.
@@ -20,8 +20,8 @@ Each phase has a table of tasks by firmware target, class, and detail.
 
 The phases below are task lists. These milestones give the order the work gets
 done in, with effort estimates (at ~5 bench hrs/week, no calendar dates).
-Cross-project sequencing and the gate this opens for ggSkybit are in the
-[ggSkyGrid plan](https://github.com/garykuepper/ggSkyGrid/blob/main/PLAN.md) (private).
+Cross-project sequencing and the gate this opens for SkyBit are in the
+[SkyGrid plan](https://github.com/garykuepper/ggSkyGrid/blob/main/PLAN.md) (private).
 A milestone is done when its clip exists.
 
 | Order | Milestone | Needs chassis | Effort | Weeks | Done when | Clip | Covers |
@@ -32,7 +32,7 @@ A milestone is done when its clip exists.
 | 3 | Drives on remote | Yes | 5 to 10 h | 1 to 2 | Electronics installed; driven around on the remote; link timing holds under load | Driving around the house | Phase 2 XBee timing |
 | 4 | Heading hold (stretch) | Yes | 15 to 25 h | 3 to 5 | Encoders plus IMU hold a straight line | Stays straight when pushed | Phase 1 `Odometry`; Phase 3 `HeadingSystem`; Phase 4 PID heading hold |
 
-To Drives on remote: ~67 to 110 h, about 4 to 5 months. Reaching it opens the ggSkybit gate.
+To Drives on remote: ~67 to 110 h, about 4 to 5 months. Reaching it opens the SkyBit gate.
 
 ---
 

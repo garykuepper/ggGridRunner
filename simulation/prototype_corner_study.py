@@ -1,4 +1,4 @@
-"""ggGridRunner printed prototype corner: low bent double A-arms that straddle the motor,
+"""GridRunner printed prototype corner: low bent double A-arms that straddle the motor,
 ring-clamp knuckle, coilover to the centre tower, servo on the tower + tie rod over the upper arm.
 
 Study 02: the tie rod moved from motor height (hit the motor at one lock) to a level rod above
@@ -262,6 +262,6 @@ D.schedule(fig, [0.60, 0.17, 0.355, 0.22], [
 ], warn={"Bump steer at full travel (est.)"},
    legend=[(D.VERM, "steers / sweep", "-"), (D.STEEL, "suspension", "-"),
            (D.INK, "parts", "-")])
-D.title_block(fig, "ggGridRunner", "printed prototype corner  —  study 02", date="2026-09-24",
+D.title_block(fig, "GridRunner", "printed prototype corner  —  study 02", date="2026-09-24",
               status="ESTIMATE")
 D.save(fig, os.path.join(os.path.dirname(__file__), "prototype_corner_study.png"))

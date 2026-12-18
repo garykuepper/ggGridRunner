@@ -4,14 +4,14 @@ This file provides guidance and project context for AI agents working with code 
 
 ## Project Overview
 
-The **ggGridRunner** project is a modular, object-oriented C++ monorepo consisting of two main firmware components that communicate over an XBee serial radio link using a custom binary-safe protocol:
+The **GridRunner** project is a modular, object-oriented C++ monorepo consisting of two main firmware components that communicate over an XBee serial radio link using a custom binary-safe protocol:
 
 - **Rover (`rover-firmware/`)**: Targets an **STM32F103C8 ("Blue Pill", ARM Cortex-M3)**. Responsible for motor control (PWM), sensor data collection (MPU-9250 IMU, VL53L0X ToF, BME280 Environment), and broadcasting telemetry at 10Hz.
 - **Controller (`controller-firmware/`)**: Targets an **Arduino Pro Micro (ATmega32U4, 16MHz)**. Interfaces with a PS4 DualShock 4 gamepad (via Hobbytronics USB Host adapter over I2C) and displays real-time telemetry on an SSD1306 OLED dashboard. Sends control commands at 20Hz.
 - **Shared (`shared/`)**: Header-only protocol included by both firmwares via `-I ../shared` in each `platformio.ini`. Defines `ControlPacket` and `TelemetryPacket` structs.
 
-Part of the ggSkyGrid drone projects (ground → one drone → many drones).
-Cross-project priorities and gates live in `~/sky-stack/ggSkyGrid/PLAN.md`: link to
+Part of the SkyGrid drone projects (ground → one drone → many drones).
+Cross-project priorities and gates live in `~/SkyGrid/PLAN.md`: link to
 it, don't copy from it.
 
 ## Architecture & Technology Stack

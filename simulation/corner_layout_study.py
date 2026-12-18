@@ -1,4 +1,4 @@
-"""ggGridRunner corner & chassis layout study (study 07): plan + front elevation.
+"""GridRunner corner & chassis layout study (study 07): plan + front elevation.
 
 Corner with boomerang arms and a chassis servo: the knuckle plate bolts to the gearbox face
 inside the hub pocket. Each arm ends in a single stem hinged (fore-aft pin) to a small kingpin

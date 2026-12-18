@@ -1,4 +1,4 @@
-"""ggGridRunner corner module detail: servo beside the kingpin, driving the yoke through a link.
+"""GridRunner corner module detail: servo beside the kingpin, driving the yoke through a link.
 
 The servo sits behind the kingpin in the upright, spline down. Its horn and a lever on the yoke
 form a 1:1 parallelogram with the link, so wheel angle = servo angle. The shaft carries only
@@ -189,5 +189,5 @@ D.schedule(fig, [0.60, 0.17, 0.355, 0.2], [
 ], warn={"Tire -> gearbox gap / needed", "M3 spacing / shaft offset"},
    legend=[(D.VERM, "steers (yoke)", "-"), (D.STEEL, "moves with suspension", "-"),
            (D.INK, "bought parts", "-")])
-D.title_block(fig, "ggGridRunner", "corner module  —  study 02", date="2026-09-24")
+D.title_block(fig, "GridRunner", "corner module  —  study 02", date="2026-09-24")
 D.save(fig, os.path.join(os.path.dirname(__file__), "corner_module_detail.png"))

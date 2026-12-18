@@ -1,4 +1,6 @@
-# ggGridRunner: Semi-Autonomous Rover System
+# GridRunner: Semi-Autonomous Rover System
+
+*(Formerly `ggGridRunner` / `ggRover`.)*
 
 A modular, object-oriented C++ monorepo for a dual-hardware rover system using PlatformIO.
 
@@ -13,7 +15,7 @@ A modular, object-oriented C++ monorepo for a dual-hardware rover system using P
 - [docs/pinouts.md](docs/pinouts.md): pin map for both MCUs. Authoritative source for where each pin is wired.
 - [docs/roadmap.md](docs/roadmap.md): milestones (Motors spin to Heading hold), then the phased task list behind them.
 - [CLAUDE.md](CLAUDE.md): build commands and code-style rules for AI tooling and contributors.
-- [ggSkyGrid plan](https://github.com/garykuepper/ggSkyGrid/blob/main/PLAN.md) (private): status, priorities and gates.
+- [SkyGrid plan](https://github.com/garykuepper/ggSkyGrid/blob/main/PLAN.md) (private): status, priorities and gates.
 
 ## System Architecture
 
@@ -31,7 +33,7 @@ The handheld unit for pilot control and telemetry display.
 
 ## Project Structure
 ```text
-/ggGridRunner
+/GridRunner
 ├── shared/                  # Binary-safe communication protocols
 │   └── Protocol.h           # Shared Control/Telemetry packets
 ├── rover-firmware/          # STM32 low-level firmware

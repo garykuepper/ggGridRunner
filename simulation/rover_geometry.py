@@ -1,4 +1,4 @@
-"""Shared ggGridRunner chassis and corner geometry (mm) for the layout drawings.
+"""Shared GridRunner chassis and corner geometry (mm) for the layout drawings.
 
 Corner (study 07): the knuckle plate bolts to the gearbox face inside the wheel's hub pocket.
 Each boomerang arm ends in a single stem with a fore-aft hinge pin into a small KINGPIN BLOCK;

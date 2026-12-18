@@ -1,5 +1,5 @@
 """
-Onshape REST API Client Prototype Test for ggGridRunner
+Onshape REST API Client Prototype Test for GridRunner
 Connects using stored environment credentials and queries document/workspace metadata.
 """
 

@@ -1,4 +1,4 @@
-"""ggGridRunner suspension travel study (study 08): is anything touching at full bump?
+"""GridRunner suspension travel study (study 08): is anything touching at full bump?
 
 Moves the front-left corner (study 07 geometry, see rover_geometry.py) through its travel and
 steering range in 3D and measures the true surface-to-surface gap between every pair of parts
