@@ -44,6 +44,21 @@ void testCobsEdgeCases() {
   assertCobsRoundTrip(consecZeros, sizeof(consecZeros));
   assertCobsRoundTrip(noZeros, sizeof(noZeros));
 
+  // Boundary: 254 consecutive non-zero bytes must encode to exactly 255 bytes (len + 1).
+  uint8_t maxBlock[254];
+  uint8_t maxEncoded[260] = {0};
+  uint8_t maxDecoded[260] = {0};
+  std::memset(maxBlock, 0x01, sizeof(maxBlock));
+  const size_t maxEncLen = protocol::cobsEncode(maxBlock, sizeof(maxBlock), maxEncoded);
+  assert(maxEncLen == 255);
+  for (size_t i = 0; i < maxEncLen; ++i) {
+    assert(maxEncoded[i] != 0x00);
+  }
+  const size_t maxDecLen =
+      protocol::cobsDecode(maxEncoded, maxEncLen, maxDecoded, sizeof(maxDecoded));
+  assert(maxDecLen == sizeof(maxBlock));
+  assert(std::memcmp(maxBlock, maxDecoded, sizeof(maxBlock)) == 0);
+
   // Malformed frames must return 0 without out-of-bounds reads.
   uint8_t out[16] = {0};
   assert(protocol::cobsDecode(out, 0, out, sizeof(out)) == 0);

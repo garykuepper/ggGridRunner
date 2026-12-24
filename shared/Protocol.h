@@ -100,7 +100,7 @@ inline size_t cobsEncode(const uint8_t* src, size_t len, uint8_t* dst) {
     } else {
       dst[writeIdx++] = src[readIdx++];
       ++code;
-      if (code == 0xFF) {
+      if (code == 0xFF && readIdx < len) {
         dst[codeIdx] = code;
         code = 1;
         codeIdx = writeIdx++;

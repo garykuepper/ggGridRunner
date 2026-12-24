@@ -153,6 +153,48 @@ void testMillisRollover() {
   assert(!tracker.connected(0x00000100u));  // 412 ms elapsed > 400
 }
 
+void testRejectsAllZeroAndAllFFFrames() {
+  const uint8_t zeros[kPS4ReportLen] = {0};
+  uint8_t ones[kPS4ReportLen];
+  for (uint8_t& b : ones) {
+    b = 0xFF;
+  }
+  const uint8_t live1[kPS4ReportLen] = {128, 128, 128, 128, 10, 20, 0, 0, 8, 0, 0, 0, 0, 100};
+  const uint8_t live2[kPS4ReportLen] = {128, 128, 128, 128, 11, 20, 0, 0, 8, 0, 0, 0, 0, 100};
+
+  assert(!isValidPS4RawFrame(zeros));
+  assert(!isValidPS4RawFrame(ones));
+  assert(isValidPS4RawFrame(live1));
+
+  // Transition between all-0x00 and all-0xFF at boot must stay disconnected.
+  PS4LinkTracker bootTracker(400);
+  bootTracker.onValidReport(zeros, 20);
+  assert(!bootTracker.connected(20));
+  assert(bootTracker.lastStatus() == kPS4StatusInvalidFrame);
+  bootTracker.onValidReport(ones, 40);
+  assert(!bootTracker.connected(40));
+  assert(bootTracker.errCount() == 2);
+
+  // Transition from live link to all-0x00 or all-0xFF must immediately engage failsafe.
+  PS4LinkTracker liveTracker(400);
+  liveTracker.onValidReport(live1, 100);
+  liveTracker.onValidReport(live2, 120);
+  assert(liveTracker.connected(120));
+
+  liveTracker.onValidReport(zeros, 140);
+  assert(!liveTracker.connected(140));
+  assert(liveTracker.lastStatus() == kPS4StatusInvalidFrame);
+
+  // Re-establish live link, then hit all-0xFF.
+  liveTracker.onValidReport(live1, 160);
+  liveTracker.onValidReport(live2, 180);
+  assert(liveTracker.connected(180));
+  liveTracker.onValidReport(ones, 200);
+  assert(!liveTracker.connected(200));
+  assert(liveTracker.lastStatus() == kPS4StatusInvalidFrame);
+  assert(liveTracker.errCount() == 2);
+}
+
 }  // namespace
 
 int main() {
@@ -161,6 +203,7 @@ int main() {
   testBootSilenceAndDeadCache();
   testDeskStillAndImmediateError();
   testMillisRollover();
+  testRejectsAllZeroAndAllFFFrames();
   std::printf("test_ps4_logic: PASS\n");
   return 0;
 }

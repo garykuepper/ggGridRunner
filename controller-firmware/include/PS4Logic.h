@@ -13,9 +13,26 @@
 
 constexpr uint8_t kPS4ReportLen = 14;
 constexpr uint8_t kPS4StatusOk = 0x00;
+constexpr uint8_t kPS4StatusInvalidFrame = 0xFC;
 constexpr uint8_t kPS4StatusShortRead = 0xFD;
 constexpr uint8_t kPS4StatusTimeout = 0xFE;
 constexpr uint8_t kPS4StatusUnpolled = 0xFF;
+
+// Rejects all-0x00 (cleared adapter buffer) and all-0xFF (floating bus ACK)
+// frames, neither of which is a valid DualShock 4 HID report.
+inline bool isValidPS4RawFrame(const uint8_t raw[kPS4ReportLen]) {
+  bool allZero = true;
+  bool allFF = true;
+  for (uint8_t i = 0; i < kPS4ReportLen; ++i) {
+    if (raw[i] != 0x00u) {
+      allZero = false;
+    }
+    if (raw[i] != 0xFFu) {
+      allFF = false;
+    }
+  }
+  return !allZero && !allFF;
+}
 
 struct PS4Report {
   uint8_t l_joystick_x = 0;
@@ -132,6 +149,10 @@ class PS4LinkTracker {
         _prevRaw{} {}
 
   void onValidReport(const uint8_t raw[kPS4ReportLen], uint32_t nowMs) {
+    if (!isValidPS4RawFrame(raw)) {
+      onError(kPS4StatusInvalidFrame);
+      return;
+    }
     _lastStatus = kPS4StatusOk;
     _okCount++;
     if (!_hasPrevReport) {

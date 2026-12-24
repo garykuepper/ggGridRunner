@@ -58,6 +58,10 @@ bool PS4Interface::poll() {
     _tracker.onError(kPS4StatusShortRead);
     return false;
   }
+  if (!isValidPS4RawFrame(raw)) {
+    _tracker.onError(kPS4StatusInvalidFrame);
+    return false;
+  }
 
   decodePS4Report(raw, _report);
   _tracker.onValidReport(raw, millis());
