@@ -19,7 +19,7 @@ it, don't copy from it.
 - **Language**: C++ (Arduino framework)
 - **Build System**: PlatformIO
 - **MCU 1 (Rover)**: STM32F103C8 (ARM Cortex-M3)
-- **MCU 2 (Controller)**: ATmega32U4 (AVR, 8MHz)
+- **MCU 2 (Controller)**: ATmega32U4 (AVR, 16MHz)
 - **Communication**: XBee Serial (57600 baud), I2C for local peripherals.
 - **Key Libraries**:
   - SparkFun MPU-9250 DMP (IMU)
@@ -31,7 +31,7 @@ it, don't copy from it.
 
 Two `#pragma pack(1)` structs ensure identical byte layout on both the 8-bit AVR and 32-bit STM32 architectures:
 
-- **`ControlPacket`** (Controller → Rover): throttle (0–1000), steering (−500–500), mode, flags, CRC32.
+- **`ControlPacket`** (Controller → Rover): throttle (0–1000, center 500), steering (−500–500), mode, flags (`FAILSAFE_BIT = 0x01`), IEEE 802.3 CRC-32; sent COBS-framed with trailing `0x00` delimiter (12 bytes on wire).
 - **`TelemetryPacket`** (Rover → Controller): battery voltage, IMU roll/pitch/yaw, encoder counts, temperature, pressure, ToF distance, CRC32.
 
 Any change to these structs must maintain alignment compatibility across both architectures.
@@ -48,8 +48,8 @@ Any change to these structs must maintain alignment compatibility across both ar
 
 | Class | Responsibility |
 |---|---|
-| `PS4Interface` | I2C reads from Hobbytronics USB Host (addr 0x29); maps 8-byte report to throttle/steering — **currently skeleton** |
-| `Dashboard` | SSD1306 128×64 OLED; renders battery, yaw, ToF distance, temperature from incoming telemetry |
+| `PS4Interface` | Self-contained 14-byte I2C reader for Hobbytronics USB Host (addr 0x29) with error checking, live-link failsafe, and smooth deadzoned stick mapping (`PS4Logic.h`) |
+| `DiagnosticView` | SSD1306 128×32 OLED (4 rows × 21 chars); renders PS4 link/failsafe, battery, mapped throttle/steering, raw sticks, and TX/I2C counters (`DiagnosticFormat.h`) |
 
 ## Build and Verification Commands
 
@@ -90,5 +90,4 @@ pio run -d controller-firmware --target upload
 ## Current Status & Known Issues
 
 - **Odometry**: STM32 hardware timer initialization for encoders is currently a TODO in `rover-firmware/src/Odometry.cpp`.
-- **PS4Interface**: The I2C interface for the Hobbytronics USB Host is a skeleton and needs full implementation of the 8-byte report mapping.
 - **Telemetry**: Battery voltage in `rover-firmware/src/main.cpp` is currently a placeholder constant.
