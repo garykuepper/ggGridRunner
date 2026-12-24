@@ -8,7 +8,7 @@ Single reference for dividing mechanical CAD, electrical schematics, wiring harn
 | :--- | :--- | :--- | :--- |
 | **Collaborative Mechanical CAD** | **Onshape** + Onshape Labs MCP + REST API | Cloud (`cad.onshape.com`), `simulation/test_onshape_api.py` | Master 3D assemblies, interactive modeling, FeatureScript custom features, drawings, PDM |
 | **Offline Parametric 3D/2D CAD** | **`Build123d` 0.15** (Python 3.12 `uv` venv) | `cad/` (`cad/.venv`, imports `simulation/rover_geometry.py`) | Unlimited offline B-rep clearance & `140 mm` print-envelope checks, STEP/STL/SVG/DXF exports without consuming Onshape API quota |
-| **Electrical Schematics & PCBs** | **`KiCad 9 CLI`** (`kicad/kicad:9.0` Docker) | `hardware/kicad/` via `~/.local/bin/kicad-cli` | Schematics, headless ERC, BOM CSV, SVG/PDF plots, 3D PCB `.step` exports into Onshape/Build123d |
+| **Electrical Schematics & PCBs** | **`KiCad 9 CLI`** (`kicad/kicad:9.0` Docker, pinned `9.0.9`) | `hardware/kicad/` via `scripts/kicad-cli` (symlinked at `~/.local/bin/kicad-cli`) | Schematics, headless ERC, BOM CSV, SVG/PDF plots, 3D PCB `.step` exports into Onshape/Build123d |
 | **Off-Board Wiring Harnesses** | **`WireViz` 0.4** (`uv tool` + Graphviz `dot`) | `hardware/wiring/` via `~/.local/bin/wireviz` | Pin-to-pin cable/harness diagrams and harness BOMs matching `docs/pinouts.md` |
 | **System & Logical Diagrams** | **draw.io MCP** (self-hosted on `encom`) | `http://172.17.0.1:3070/mcp` (via `mcp-gateway`) | Subsystem block diagrams, power/ground trees, state machines, high-level routing overlays |
 
@@ -43,9 +43,9 @@ DISPLAY="" wireviz -o hardware/wiring/out hardware/wiring/controller_harness.yml
 
 *Watch-out:* WireViz injects `notes` directly into Graphviz HTML labels — avoid raw `<`, `>`, or `&` characters in `notes` strings.
 
-### KiCad 9 CLI (Dockerized `kicad/kicad:9.0`)
+### KiCad 9 CLI (Dockerized `kicad/kicad:9.0.9`)
 
-Wrapped by `~/.local/bin/kicad-cli` (runs `docker run --rm --user $(id -u):$(id -g) -e XDG_CONFIG_HOME=/home/kicad/.config ... kicad/kicad:9.0 kicad-cli` so standard KiCad 9 symbol/footprint tables resolve with zero root-owned output files):
+Tracked in [scripts/kicad-cli](../scripts/kicad-cli) and symlinked at `~/.local/bin/kicad-cli`. It runs `docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -e XDG_CONFIG_HOME=/home/kicad/.config -e XDG_CACHE_HOME=/tmp/.cache` against the pinned `kicad/kicad@sha256:e638b79b...` (`9.0.9`) image, bind-mounting only the enclosing Git repo root (or `$PWD`), so standard KiCad 9 `sym-lib-table`/`fp-lib-table` libraries resolve cleanly without exposing `$HOME` or creating root-owned outputs:
 
 ```bash
 mkdir -p hardware/kicad/smoke-test/out
@@ -60,10 +60,12 @@ DISPLAY="" kicad-cli sch export bom \
   hardware/kicad/smoke-test/smoke-test.kicad_sch
 ```
 
-For PCB 3D export straight into Onshape / Build123d:
+*(Note: `sch erc` verifies `Device:R` against the container's external `/home/kicad/.config/kicad/9.0/sym-lib-table` and `/usr/share/kicad/symbols/Device.kicad_sym` — a broken library config fails ERC with `lib_symbol_issues`.)*
+
+For future PCB 3D export straight into Onshape / Build123d *(not yet smoke-tested until the first `.kicad_pcb` board file exists)*:
 
 ```bash
-DISPLAY="" kicad-cli pcb export step --subst-models -o board.step board.kicad_pcb
+DISPLAY="" kicad-cli pcb export step --subst-models -o out/board.step board.kicad_pcb
 ```
 
 ## 3. Onshape Labs MCP Setup & Caveats

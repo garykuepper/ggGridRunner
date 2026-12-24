@@ -15,8 +15,8 @@ connectors:
       - D0_RX1
       - D2_SDA
       - D3_SCL
-      - D4_OPT_RST
-    notes: USB-powered during bench dev; RAW accepts 5-9V.
+      - D4_RESERVED_RST
+    notes: USB-powered during bench dev; RAW accepts 5-9V. D4 is proposed/reserved for future Hobbytronics RST (not yet in firmware or docs/pinouts.md).
 
   I2C_Pullups_4k7:
     type: 2x 4.7 kOhm 1/4W Resistors
@@ -26,8 +26,14 @@ connectors:
   Hobbytronics_PS4BT_0x29:
     type: Hobbytronics USB Host (PS4BT I2C)
     subtype: 0.1" female header (addr 0x29)
-    pinlabels: [5V, GND, SDA, SCL, RST_PAD]
-    notes: Verify silkscreen pin order; RST_PAD is optional auto-recovery wire.
+    pinlabels: [5V, GND, SDA, SCL]
+    notes: Verify silkscreen pin order on the 6-pin header (no RST pin on header).
+
+  Hobbytronics_RST_PAD:
+    type: Separate Hobbytronics RST Solder Pad (Optional)
+    subtype: Single flying-lead wire
+    pinlabels: [RST]
+    notes: Deferred auto-recovery pad (see 2026-05-23-controller-link-recovery.md); confirm active-low polarity before wiring.
 
   OLED_SSD1306_0x3C:
     type: 0.91" SSD1306 128x32 OLED
@@ -53,8 +59,15 @@ cables:
     gauge: 22 AWG
     length: 0.05
     color_code: DIN
-    colors: [RD, BK, GN, BU, TQ]
-    notes: Shared I2C bus + optional D4 to RST auto-recovery line
+    colors: [RD, BK, GN, BU]
+    notes: Shared I2C bus and 5V power to Hobbytronics header
+
+  W_OPT_RST:
+    gauge: 26 AWG
+    length: 0.05
+    color_code: DIN
+    colors: [TQ]
+    notes: Optional flying lead (proposed D4 to separate RST pad; deferred)
 
   W_I2C_OLED:
     gauge: 22 AWG
@@ -75,9 +88,13 @@ connections:
     - W_UART: [1, 2, 3, 4]
     - XBee_S2C_Explorer: [5V, GND, DIN, DOUT]
 
-  - - ProMicro_5V: [VCC_5V, GND, D2_SDA, D3_SCL, D4_OPT_RST]
-    - W_I2C_HT: [1, 2, 3, 4, 5]
-    - Hobbytronics_PS4BT_0x29: [5V, GND, SDA, SCL, RST_PAD]
+  - - ProMicro_5V: [VCC_5V, GND, D2_SDA, D3_SCL]
+    - W_I2C_HT: [1, 2, 3, 4]
+    - Hobbytronics_PS4BT_0x29: [5V, GND, SDA, SCL]
+
+  - - ProMicro_5V: [D4_RESERVED_RST]
+    - W_OPT_RST: [1]
+    - Hobbytronics_RST_PAD: [RST]
 
   - - ProMicro_5V: [GND, VCC_5V, D3_SCL, D2_SDA]
     - W_I2C_OLED: [1, 2, 3, 4]

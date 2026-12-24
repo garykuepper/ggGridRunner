@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Pinned official KiCad 9.0.9 image digest (override via KICAD_DOCKER_IMAGE).
+DEFAULT_IMAGE="kicad/kicad@sha256:e638b79b0321f29395a5b783e94bb9f3c73303e8da15da27b8f5cb4b67a37729"
+IMAGE="${KICAD_DOCKER_IMAGE:-${DEFAULT_IMAGE}}"
+
+WORKDIR="$(pwd -P)"
+# Narrow bind mount: mount the enclosing Git repo root (or only $PWD if not in a repo)
+# rather than exposing all of $HOME inside the container.
+if REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"; then
+  MOUNT_DIR="$(cd "${REPO_ROOT}" && pwd -P)"
+else
+  MOUNT_DIR="${WORKDIR}"
+fi
+
+exec docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -e HOME=/tmp \
+  -e XDG_CONFIG_HOME=/home/kicad/.config \
+  -e XDG_CACHE_HOME=/tmp/.cache \
+  -v "${MOUNT_DIR}:${MOUNT_DIR}" \
+  -w "${WORKDIR}" \
+  "${IMAGE}" \
+  kicad-cli "$@"
