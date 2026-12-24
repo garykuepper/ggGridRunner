@@ -80,6 +80,7 @@ pio run -d controller-firmware --target upload
 ## Development Conventions
 
 - **Reference library**: Papers, standards and textbooks live in gg-library, not in this repo. Find them with the `gg-library` skill or `research library`, cite by `library_id` and exact source, and disclose gaps. Keep no source files here, only annotations.
+- **CAD, schematics & diagrams**: Mechanical CAD (Onshape + local Python 3.12 `Build123d` in `cad/`), electrical schematics (`KiCad 9 CLI` Docker wrapper at `~/.local/bin/kicad-cli`), wiring harnesses (`WireViz` in `hardware/wiring/`), and `draw.io` MCP boundaries are documented in `docs/cad-workflow.md`.
 - **Code Style**: Google C++ Style (2-space indent, 100-column limit) enforced via `.clang-format`.
 - **Naming**:
   - `PascalCase` for Classes (e.g., `Drivetrain`, `HeadingSystem`).
