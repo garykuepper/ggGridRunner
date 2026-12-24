@@ -18,3 +18,11 @@ __pycache__/
 
 compile_commands.json
 build_output.txt
+
+# Headless CAD, wiring & KiCad generated outputs
+cad/.venv/
+cad/out/
+hardware/wiring/out/
+hardware/kicad/**/out/
+*-backups/
+fp-info-cache

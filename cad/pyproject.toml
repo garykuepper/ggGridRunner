@@ -1,0 +1,10 @@
+[project]
+name = "gridrunner-cad"
+version = "0.1.0"
+description = "Headless Build123d parametric CAD complement to Onshape for GridRunner"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "build123d",
+    "numpy",
+    "pytest",
+]
